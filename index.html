@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeatherTrend SG</title>
+  <meta name="description" content="24-hour weather, UV, and AQI trends from blended forecasts.">
+  <meta name="theme-color" content="#f5f7f9">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Next 24 hours</p>
+        <h1>WeatherTrend SG</h1>
+        <p id="location">Singapore  1.35, 103.82</p>
+      </div>
+      <div class="actions">
+        <button id="install" class="ghost" hidden>Install</button>
+        <button id="refresh" class="icon-button" aria-label="Refresh forecast" title="Refresh forecast">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 1-2.34-5.66"></path>
+            <path d="M20 4v7h-7"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="current-condition">
+        <div class="hero-copy">
+          <span id="current-temp">--</span>
+          <div>
+            <h2 id="current-condition">Loading forecast</h2>
+            <p id="current-meta">Blending live forecast sources.</p>
+          </div>
+        </div>
+        <p id="status" class="status">Loading weather, UV, and air quality...</p>
+        <p id="updated" class="updated"></p>
+      </section>
+
+      <section id="risk-grid" class="risk-grid" aria-label="Critical weather summary"></section>
+
+      <section class="panel trend-panel" aria-labelledby="trend-heading">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">24-hour trends</p>
+            <h2 id="trend-heading">Swipe the hourly charts :-)</h2>
+          </div>
+        </div>
+        <div id="trend-chart" class="trend-chart"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="hourly-heading">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Hourly forecast</p>
+            <h2 id="hourly-heading">Conditions by hour</h2>
+          </div>
+        </div>
+        <div id="hourly" class="hourly"></div>
+      </section>
+
+      <section class="panel sources-panel" aria-labelledby="sources-heading">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Aggregation</p>
+            <h2 id="sources-heading">Live sources</h2>
+          </div>
+        </div>
+        <ul id="source-list" class="source-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="WeatherTrend SG icon">
+  <rect width="512" height="512" rx="86" fill="#f5f7f9"/>
+  <circle cx="178" cy="178" r="76" fill="#d08a16"/>
+  <path d="M150 300c16-48 54-76 112-76 47 0 83 21 108 62 44 3 75 33 75 73 0 45-35 78-84 78H145c-48 0-82-31-82-75 0-38 26-66 65-72 6-1 14 2 22 10Z" fill="#247c94"/>
+  <path d="M106 382h276" stroke="#242424" stroke-width="24" stroke-linecap="round"/>
+  <path d="M100 134h56M198 78v56M270 134h56M135 89l40 40M263 89l-40 40" stroke="#242424" stroke-width="22" stroke-linecap="round"/>
+  <path d="M142 358c58-42 116-42 174 0" fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round"/>
+</svg>
