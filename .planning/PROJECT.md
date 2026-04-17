@@ -20,12 +20,12 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 - ✓ UI uses 12-hour time labels, Geist Sans, and an icon-only refresh control suitable for mobile — existing
 - ✓ Offline fallback shows the last cached forecast when live APIs fail — existing
 - ✓ Playwright tests cover desktop and mobile rendering with mocked APIs — existing
+- ✓ Static PWA is deployed on Vercel and reachable at `https://weather-trend-sg.vercel.app` — validated in Phase 1
+- ✓ Vercel serves the app from the repository root with `/sw.js` freshness headers and local Geist Sans assets — validated in Phase 1
 
 ### Active
 
-- [ ] Deploy the static PWA to a free, fast host that is reachable from a phone.
 - [ ] Verify production behavior on a real mobile URL, including service worker registration, live API access, chart scrolling, and fallback behavior.
-- [ ] Keep deployment settings simple: Vercel Hobby, static output from repository root, no build step unless needed.
 - [ ] Preserve mobile data readability as the default design constraint for future changes.
 
 ### Out of Scope
@@ -59,11 +59,12 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Use Vercel Hobby for hosting | Free, fast CDN-backed static hosting; user already has an account | — Pending |
+| Use Vercel Hobby for hosting | Free, fast CDN-backed static hosting; user already has an account | ✓ Validated in Phase 1 |
 | Keep the app vanilla/static | Current scope does not need a framework or server runtime | ✓ Good |
 | Vendor Geist Sans locally | Keeps typography consistent and deployable as static assets | ✓ Good |
 | Separate temperature, UV, and AQI charts | Independent y-axes make mobile chart values readable | ✓ Good |
 | Use browser-side weather API requests | Simplest implementation; no backend maintenance | — Pending |
+| Use `https://weather-trend-sg.vercel.app` for production verification | Vercel assigned this production alias after Phase 1 deployment | ✓ Active handoff |
 
 ## Evolution
 
@@ -83,4 +84,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-17 after initialization*
+*Last updated: 2026-04-17 after Phase 1 deployment*

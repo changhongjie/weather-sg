@@ -8,13 +8,19 @@
 
 | Phase | Status | Goal | Requirements |
 |-------|--------|------|--------------|
-| 1 | Pending | Deploy the static PWA to Vercel and make it reachable from a phone | DEPL-01, DEPL-02, DEPL-03, DEPL-04, RELY-04 |
+| 1 | Complete | Deploy the static PWA to Vercel and make it reachable from a phone | DEPL-01, DEPL-02, DEPL-03, DEPL-04, RELY-04 |
 | 2 | Pending | Verify the deployed mobile experience end-to-end | MOBL-01, MOBL-02, MOBL-03, MOBL-04, MOBL-05, RELY-01, RELY-02, RELY-03 |
 | 3 | Pending | Decide whether production hardening is needed after real use | v2 discovery |
 
 **Coverage:** 13/13 v1 requirements mapped.
 
 ## Phase 1: Vercel Static Deployment
+
+**Status:** Complete
+
+**Completed:** 2026-04-17
+
+**Production URL:** https://weather-trend-sg.vercel.app
 
 **Goal:** Deploy WeatherTrend SG to a public HTTPS Vercel URL with static hosting settings and passing tests.
 
@@ -81,11 +87,11 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DEPL-01 | Phase 1 | Pending |
-| DEPL-02 | Phase 1 | Pending |
-| DEPL-03 | Phase 1 | Pending |
-| DEPL-04 | Phase 1 | Pending |
-| RELY-04 | Phase 1 | Pending |
+| DEPL-01 | Phase 1 | Complete |
+| DEPL-02 | Phase 1 | Complete |
+| DEPL-03 | Phase 1 | Complete |
+| DEPL-04 | Phase 1 | Complete |
+| RELY-04 | Phase 1 | Complete |
 | MOBL-01 | Phase 2 | Pending |
 | MOBL-02 | Phase 2 | Pending |
 | MOBL-03 | Phase 2 | Pending |
@@ -98,4 +104,3 @@
 ---
 *Roadmap created: 2026-04-17*
 *Last updated: 2026-04-17 after initialization*
-

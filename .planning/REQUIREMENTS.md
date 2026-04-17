@@ -9,10 +9,10 @@ Requirements for the next release. Existing app capabilities are captured as val
 
 ### Deployment
 
-- [ ] **DEPL-01**: User can access WeatherTrend SG from a public HTTPS URL on a phone.
-- [ ] **DEPL-02**: Vercel serves the app as a static site from the repository root with no unnecessary build step.
-- [ ] **DEPL-03**: Static assets, including Geist Sans and weather icon fallbacks, load correctly on the production URL.
-- [ ] **DEPL-04**: `/sw.js` is served with a freshness policy that prevents stale service worker behavior after deploys.
+- [x] **DEPL-01**: User can access WeatherTrend SG from a public HTTPS URL on a phone.
+- [x] **DEPL-02**: Vercel serves the app as a static site from the repository root with no unnecessary build step.
+- [x] **DEPL-03**: Static assets, including Geist Sans and weather icon fallbacks, load correctly on the production URL.
+- [x] **DEPL-04**: `/sw.js` is served with a freshness policy that prevents stale service worker behavior after deploys.
 
 ### Mobile Verification
 
@@ -27,7 +27,7 @@ Requirements for the next release. Existing app capabilities are captured as val
 - [ ] **RELY-01**: User sees a saved forecast when live weather APIs fail after a previous successful load.
 - [ ] **RELY-02**: Source health remains visible so API failures are understandable.
 - [ ] **RELY-03**: The app falls back to Singapore default coordinates when geolocation is denied or unavailable.
-- [ ] **RELY-04**: Playwright tests pass for desktop and mobile projects before deployment.
+- [x] **RELY-04**: Playwright tests pass for desktop and mobile projects before deployment.
 
 ## v2 Requirements
 
@@ -62,10 +62,10 @@ Deferred to future release. Tracked but not in current roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DEPL-01 | Phase 1 | Pending |
-| DEPL-02 | Phase 1 | Pending |
-| DEPL-03 | Phase 1 | Pending |
-| DEPL-04 | Phase 1 | Pending |
+| DEPL-01 | Phase 1 | Complete |
+| DEPL-02 | Phase 1 | Complete |
+| DEPL-03 | Phase 1 | Complete |
+| DEPL-04 | Phase 1 | Complete |
 | MOBL-01 | Phase 2 | Pending |
 | MOBL-02 | Phase 2 | Pending |
 | MOBL-03 | Phase 2 | Pending |
@@ -74,7 +74,7 @@ Deferred to future release. Tracked but not in current roadmap.
 | RELY-01 | Phase 2 | Pending |
 | RELY-02 | Phase 2 | Pending |
 | RELY-03 | Phase 2 | Pending |
-| RELY-04 | Phase 1 | Pending |
+| RELY-04 | Phase 1 | Complete |
 
 **Coverage:**
 - v1 requirements: 13 total
