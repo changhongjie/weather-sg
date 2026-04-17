@@ -1,0 +1,86 @@
+# WeatherTrend SG
+
+## What This Is
+
+WeatherTrend SG is a mobile-first progressive web app for checking the next 24 hours of Singapore-area weather. It blends multiple live forecast sources into a simple phone-friendly view of current conditions, hourly temperature, UV, AQI, rain risk, and source health.
+
+The app is for quick personal use on a phone: open the link, scan the next-day risks, and decide when to go outside or take precautions.
+
+## Core Value
+
+The app must make the next 24 hours of weather, UV, AQI, and rain risk understandable within a few seconds on a phone.
+
+## Requirements
+
+### Validated
+
+- ✓ Static PWA shell renders current conditions, risk summaries, hourly cards, source status, and install affordance — existing
+- ✓ Weather aggregation blends Open-Meteo Best Match, GFS, ECMWF, MET Norway, Open-Meteo Air Quality, and Singapore 24h forecast context — existing
+- ✓ Mobile trend UI separates temperature, UV, and AQI into horizontally scrollable charts with independent y-axes and shared hourly x-axis labels — existing
+- ✓ UI uses 12-hour time labels, Geist Sans, and an icon-only refresh control suitable for mobile — existing
+- ✓ Offline fallback shows the last cached forecast when live APIs fail — existing
+- ✓ Playwright tests cover desktop and mobile rendering with mocked APIs — existing
+
+### Active
+
+- [ ] Deploy the static PWA to a free, fast host that is reachable from a phone.
+- [ ] Verify production behavior on a real mobile URL, including service worker registration, live API access, chart scrolling, and fallback behavior.
+- [ ] Keep deployment settings simple: Vercel Hobby, static output from repository root, no build step unless needed.
+- [ ] Preserve mobile data readability as the default design constraint for future changes.
+
+### Out of Scope
+
+- Native iOS or Android apps — the PWA is enough for current personal phone access.
+- User accounts or saved preferences — no current need for identity or server state.
+- Backend weather proxy — browser-side API calls are sufficient until CORS, rate limits, or reliability prove otherwise.
+- Paid hosting or paid analytics — current goal is free access with fast static delivery.
+- Historical weather analytics — the current product is about the next 24 hours.
+
+## Context
+
+- The app is a vanilla HTML/CSS/JavaScript static PWA.
+- Local development runs with `python3 -m http.server 4173` through `npm run dev`.
+- Tests use Playwright and mock all external weather/image APIs.
+- The app defaults to Singapore coordinates and optionally uses browser geolocation.
+- The current deployment recommendation is Vercel Hobby because the user already has a Vercel account and the app is static.
+- `vercel.json` already contains static headers for service worker freshness and `X-Content-Type-Options`.
+- `assets/fonts/Geist-Variable.woff2` vendors Geist Sans locally so the app does not rely on a runtime font CDN.
+
+## Constraints
+
+- **Tech stack**: Keep the app static and dependency-light — it is already fast, simple, and easy to deploy.
+- **Hosting**: Prefer free hosting — the immediate goal is phone access without recurring cost.
+- **Performance**: Optimize for mobile load and scan speed — the app is used in short outdoor planning moments.
+- **Data reliability**: Live data depends on third-party APIs — cached fallback must remain intact.
+- **Compatibility**: Browser APIs like geolocation and service workers should fail gracefully — the app must still show Singapore default data when permission or APIs fail.
+- **Testing**: Preserve Playwright coverage for mobile and desktop — chart and fallback regressions are easy to miss visually.
+
+## Key Decisions
+
+| Decision | Rationale | Outcome |
+|----------|-----------|---------|
+| Use Vercel Hobby for hosting | Free, fast CDN-backed static hosting; user already has an account | — Pending |
+| Keep the app vanilla/static | Current scope does not need a framework or server runtime | ✓ Good |
+| Vendor Geist Sans locally | Keeps typography consistent and deployable as static assets | ✓ Good |
+| Separate temperature, UV, and AQI charts | Independent y-axes make mobile chart values readable | ✓ Good |
+| Use browser-side weather API requests | Simplest implementation; no backend maintenance | — Pending |
+
+## Evolution
+
+This document evolves at phase transitions and milestone boundaries.
+
+**After each phase transition** (via `/gsd-transition`):
+1. Requirements invalidated? -> Move to Out of Scope with reason
+2. Requirements validated? -> Move to Validated with phase reference
+3. New requirements emerged? -> Add to Active
+4. Decisions to log? -> Add to Key Decisions
+5. "What This Is" still accurate? -> Update if drifted
+
+**After each milestone** (via `/gsd-complete-milestone`):
+1. Full review of all sections
+2. Core Value check — still the right priority?
+3. Audit Out of Scope — reasons still valid?
+4. Update Context with current state
+
+---
+*Last updated: 2026-04-17 after initialization*
