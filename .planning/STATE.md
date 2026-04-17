@@ -1,3 +1,16 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
+status: unknown
+last_updated: "2026-04-17T13:41:10.268Z"
+progress:
+  total_phases: 3
+  completed_phases: 0
+  total_plans: 0
+  completed_plans: 0
+---
+
 # State: WeatherTrend SG
 
 ## Project Reference
@@ -5,7 +18,7 @@
 See: `.planning/PROJECT.md` (updated 2026-04-17)
 
 **Core value:** The app must make the next 24 hours of weather, UV, AQI, and rain risk understandable within a few seconds on a phone.
-**Current focus:** Phase 1: Vercel Static Deployment
+**Current focus:** Phase 1 — Vercel Static Deployment
 
 ## Workflow
 
