@@ -2,7 +2,7 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: v1.1 planned
+status: v1.1 complete
 last_updated: "2026-04-19T00:00:00.000Z"
 progress:
   total_phases: 3
@@ -19,7 +19,7 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-04-19)
 
 **Core value:** The app must make the next 24 hours of weather, UV, AQI, and rain risk understandable within a few seconds on a phone.
-**Current focus:** v1.1 mockup-based mobile UI refresh.
+**Current focus:** post-v1.1 follow-up selection.
 
 ## Workflow
 
@@ -36,7 +36,7 @@ See: `.planning/PROJECT.md` (updated 2026-04-19)
 | Milestone | Status | Next Action |
 |-----------|--------|-------------|
 | v1.0 MVP | Complete | Archived in `.planning/milestones/` |
-| v1.1 Brand and UI Refresh | In Progress | Start Phase 5 planning |
+| v1.1 Brand and UI Refresh | Complete | Run milestone lifecycle |
 
 ## Recent Decisions
 
@@ -48,6 +48,7 @@ See: `.planning/PROJECT.md` (updated 2026-04-19)
 - Defer observability, backend proxying, manual location selection, and install guidance to v2 unless production evidence changes.
 - Promote pending todos for Weather Can rename and mockup UI refresh into the v1.1 roadmap.
 - Preserve `weather-trend-sg` package, deployment, cache, and localStorage identifiers during the Weather Can rename.
+- Keep the mockup-based UI refresh static and vanilla; no new framework or build dependency was added.
 
 ## Notes
 
@@ -58,6 +59,7 @@ See: `.planning/PROJECT.md` (updated 2026-04-19)
 - Phase 2 production mobile verification passed on 2026-04-18.
 - Phase 3 hardening decision passed on 2026-04-18.
 - Phase 4 Weather Can rename passed on 2026-04-19.
+- Phase 5 mockup-based mobile UI refresh passed on 2026-04-19.
 - v1.0 milestone audit passed on 2026-04-18 with 13/13 requirements satisfied.
 
 ## Accumulated Context

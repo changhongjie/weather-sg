@@ -46,11 +46,17 @@ test("renders blended 24-hour weather, UV, and AQI trends", async ({ page }) => 
 
   await page.goto("/");
 
+  await expect(page.locator(".location-kicker")).toHaveText("SINGAPORE");
   await expect(page.getByRole("heading", { name: "Weather Can" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Primary sections" })).toContainText("Home");
+  await expect(page.getByRole("navigation", { name: "Primary sections" })).toContainText("Hourly");
+  await expect(page.getByRole("navigation", { name: "Primary sections" })).toContainText("Sources");
+  await expect(page.getByRole("navigation", { name: "Primary sections" })).toContainText("Refresh");
   await expect(page.locator("#status")).toContainText("6 live sources blended");
   await expect(page.locator("#current-temp")).toContainText("29C");
   await expect(page.locator("#current-condition")).toContainText("Partly cloudy");
 
+  await expect(page.locator(".risk-card")).toHaveCount(3);
   await expect(page.locator(".risk-card").filter({ hasText: "UV" })).toContainText("Very high");
   await expect(page.locator(".risk-card").filter({ hasText: "AQI" })).toContainText("Moderate");
   await expect(page.locator(".risk-card").filter({ hasText: "Rain" })).toContainText("Possible");

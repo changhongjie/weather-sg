@@ -6,7 +6,7 @@
 ## Milestones
 
 - [x] **v1.0 MVP** — Phases 1-3 shipped on 2026-04-18. Archive: `.planning/milestones/v1.0-ROADMAP.md`
-- [ ] **v1.1 Brand and UI Refresh** — Phases 4-5 planned from pending todos.
+- [x] **v1.1 Brand and UI Refresh** — Phases 4-5 completed on 2026-04-19.
 
 ## Completed Milestone Summary
 
@@ -28,7 +28,7 @@ v1.1 Brand and UI Refresh turns the pending rename and mockup UI todos into plan
 | Phase | Status | Goal | Source Todo |
 |-------|--------|------|-------------|
 | 4 | Complete | Rename the user-facing app from WeatherTrend SG to Weather Can without breaking stable technical identifiers | `2026-04-17-rename-app-to-weather-can.md` |
-| 5 | Planned | Refresh the mobile UI to match the supplied dark Singapore weather mockup while preserving live data and fallback behavior | `2026-04-18-update-ui-based-on-mockup.md` |
+| 5 | Complete | Refresh the mobile UI to match the supplied dark Singapore weather mockup while preserving live data and fallback behavior | `2026-04-18-update-ui-based-on-mockup.md` |
 
 ## Phase 4: Weather Can Rename
 
@@ -58,9 +58,9 @@ v1.1 Brand and UI Refresh turns the pending rename and mockup UI todos into plan
 
 ## Phase 5: Mockup-Based Mobile UI Refresh
 
-- [ ] Phase 5: Mockup-Based Mobile UI Refresh
+- [x] Phase 5: Mockup-Based Mobile UI Refresh
 
-**Status:** Planned
+**Status:** Complete
 
 **Goal:** Update the static mobile UI to match the supplied dark Singapore weather dashboard mockup while preserving the v1 weather data experience.
 
