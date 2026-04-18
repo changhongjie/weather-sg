@@ -10,7 +10,7 @@
 |-------|--------|------|--------------|
 | 1 | Complete | Deploy the static PWA to Vercel and make it reachable from a phone | DEPL-01, DEPL-02, DEPL-03, DEPL-04, RELY-04 |
 | 2 | Complete | Verify the deployed mobile experience end-to-end | MOBL-01, MOBL-02, MOBL-03, MOBL-04, MOBL-05, RELY-01, RELY-02, RELY-03 |
-| 3 | Pending | Decide whether production hardening is needed after real use | v2 discovery |
+| 3 | Complete | Decide whether production hardening is needed after real use | v2 discovery |
 
 **Coverage:** 13/13 v1 requirements mapped.
 
@@ -74,6 +74,12 @@
 
 ## Phase 3: Production Hardening Decision
 
+- [x] Phase 3: Production Hardening Decision (completed 2026-04-18)
+
+**Status:** Complete
+
+**Completed:** 2026-04-18
+
 **Goal:** Review real usage and decide whether to add observability, a backend proxy, manual location selection, or install guidance.
 
 **Requirements:** v2 discovery only
@@ -111,4 +117,4 @@
 
 ---
 *Roadmap created: 2026-04-17*
-*Last updated: 2026-04-17 after initialization*
+*Last updated: 2026-04-18 after Phase 3 completion*
