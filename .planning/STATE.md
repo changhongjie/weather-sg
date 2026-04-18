@@ -12,14 +12,14 @@ progress:
   percent: 100
 ---
 
-# State: WeatherTrend SG
+# State: Weather Can
 
 ## Project Reference
 
-See: `.planning/PROJECT.md` (updated 2026-04-18)
+See: `.planning/PROJECT.md` (updated 2026-04-19)
 
 **Core value:** The app must make the next 24 hours of weather, UV, AQI, and rain risk understandable within a few seconds on a phone.
-**Current focus:** v1.1 Brand and UI Refresh planning.
+**Current focus:** v1.1 mockup-based mobile UI refresh.
 
 ## Workflow
 
@@ -36,7 +36,7 @@ See: `.planning/PROJECT.md` (updated 2026-04-18)
 | Milestone | Status | Next Action |
 |-----------|--------|-------------|
 | v1.0 MVP | Complete | Archived in `.planning/milestones/` |
-| v1.1 Brand and UI Refresh | Planned | Start Phase 4 or Phase 5 planning |
+| v1.1 Brand and UI Refresh | In Progress | Start Phase 5 planning |
 
 ## Recent Decisions
 
@@ -47,6 +47,7 @@ See: `.planning/PROJECT.md` (updated 2026-04-18)
 - Keep browser-side weather API calls for v1 because production checks loaded all six sources from the Vercel origin.
 - Defer observability, backend proxying, manual location selection, and install guidance to v2 unless production evidence changes.
 - Promote pending todos for Weather Can rename and mockup UI refresh into the v1.1 roadmap.
+- Preserve `weather-trend-sg` package, deployment, cache, and localStorage identifiers during the Weather Can rename.
 
 ## Notes
 
@@ -56,6 +57,7 @@ See: `.planning/PROJECT.md` (updated 2026-04-18)
 - Phase 1 deployed to Vercel on 2026-04-17. Production smoke checks passed for app shell, static assets, Geist Sans, and `/sw.js` freshness.
 - Phase 2 production mobile verification passed on 2026-04-18.
 - Phase 3 hardening decision passed on 2026-04-18.
+- Phase 4 Weather Can rename passed on 2026-04-19.
 - v1.0 milestone audit passed on 2026-04-18 with 13/13 requirements satisfied.
 
 ## Accumulated Context

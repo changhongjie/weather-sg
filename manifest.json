@@ -1,6 +1,6 @@
 {
-  "name": "WeatherTrend SG",
-  "short_name": "WeatherTrend",
+  "name": "Weather Can",
+  "short_name": "Weather Can",
   "description": "24-hour weather, UV, and AQI trends from blended forecasts.",
   "start_url": "/",
   "scope": "/",

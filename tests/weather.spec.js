@@ -46,7 +46,7 @@ test("renders blended 24-hour weather, UV, and AQI trends", async ({ page }) => 
 
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { name: "WeatherTrend SG" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Weather Can" })).toBeVisible();
   await expect(page.locator("#status")).toContainText("6 live sources blended");
   await expect(page.locator("#current-temp")).toContainText("29C");
   await expect(page.locator("#current-condition")).toContainText("Partly cloudy");

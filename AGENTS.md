@@ -5,9 +5,9 @@ Skip filler statements and expressions.
 <!-- GSD:project-start source:PROJECT.md -->
 ## Project
 
-**WeatherTrend SG**
+**Weather Can**
 
-WeatherTrend SG is a mobile-first progressive web app for checking the next 24 hours of Singapore-area weather. It blends multiple live forecast sources into a simple phone-friendly view of current conditions, hourly temperature, UV, AQI, rain risk, and source health.
+Weather Can is a mobile-first progressive web app for checking the next 24 hours of Singapore-area weather. It blends multiple live forecast sources into a simple phone-friendly view of current conditions, hourly temperature, UV, AQI, rain risk, and source health.
 
 The app is for quick personal use on a phone: open the link, scan the next-day risks, and decide when to go outside or take precautions.
 

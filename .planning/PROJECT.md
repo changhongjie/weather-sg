@@ -1,8 +1,8 @@
-# WeatherTrend SG
+# Weather Can
 
 ## What This Is
 
-WeatherTrend SG is a mobile-first progressive web app for checking the next 24 hours of Singapore-area weather. It blends multiple live forecast sources into a simple phone-friendly view of current conditions, hourly temperature, UV, AQI, rain risk, and source health.
+Weather Can is a mobile-first progressive web app for checking the next 24 hours of Singapore-area weather. It blends multiple live forecast sources into a simple phone-friendly view of current conditions, hourly temperature, UV, AQI, rain risk, and source health.
 
 The app is for quick personal use on a phone: open the link, scan the next-day risks, and decide when to go outside or take precautions.
 
@@ -27,7 +27,7 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 ### Active
 
 - [ ] Preserve mobile data readability as the default design constraint for future changes.
-- [ ] Rename user-facing app references to Weather Can while preserving stable technical identifiers.
+- ✓ User-facing app references use Weather Can while stable technical identifiers remain unchanged — validated in Phase 4
 - [ ] Refresh the mobile UI from the supplied mockup without adding framework dependencies or regressing weather/fallback behavior.
 
 ### Out of Scope
@@ -50,7 +50,7 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 - `assets/fonts/Geist-Variable.woff2` vendors Geist Sans locally so the app does not rely on a runtime font CDN.
 - Phase 2 production smoke checks passed on 2026-04-18 from the Vercel origin with all six live sources rendering.
 - Phase 3 hardening decision completed on 2026-04-18. No v1 backend proxy, analytics, manual location selection, or install-guidance work is required before milestone completion.
-- Current planning focus is v1.1 Brand and UI Refresh: Weather Can rename plus mockup-based mobile UI refresh.
+- Current planning focus is v1.1 Brand and UI Refresh: mockup-based mobile UI refresh.
 
 ## Constraints
 
@@ -72,6 +72,7 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 | Use browser-side weather API requests | Simplest implementation; production smoke checks loaded all six live sources from Vercel origin | ✓ Acceptable for now |
 | Use `https://weather-trend-sg.vercel.app` for production verification | Vercel assigned this production alias after Phase 1 deployment | ✓ Validated in Phase 2 |
 | Defer production hardening additions | Phase 2 found no production failures that justify adding runtime complexity before v1 completion | ✓ Decided in Phase 3 |
+| Preserve `weather-trend-sg` technical identifiers during rename | Existing Vercel, package, cache, and localStorage identifiers are stable deployment/runtime contracts | ✓ Decided in Phase 4 |
 
 ## Evolution
 
@@ -91,4 +92,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-19 after promoting pending todos to roadmap*
+*Last updated: 2026-04-19 after Phase 4 Weather Can rename*

@@ -1,4 +1,4 @@
-# Roadmap: WeatherTrend SG
+# Roadmap: Weather Can
 
 **Created:** 2026-04-17
 **Last updated:** 2026-04-19 after promoting pending todos
@@ -27,14 +27,14 @@ v1.1 Brand and UI Refresh turns the pending rename and mockup UI todos into plan
 
 | Phase | Status | Goal | Source Todo |
 |-------|--------|------|-------------|
-| 4 | Planned | Rename the user-facing app from WeatherTrend SG to Weather Can without breaking stable technical identifiers | `2026-04-17-rename-app-to-weather-can.md` |
+| 4 | Complete | Rename the user-facing app from WeatherTrend SG to Weather Can without breaking stable technical identifiers | `2026-04-17-rename-app-to-weather-can.md` |
 | 5 | Planned | Refresh the mobile UI to match the supplied dark Singapore weather mockup while preserving live data and fallback behavior | `2026-04-18-update-ui-based-on-mockup.md` |
 
 ## Phase 4: Weather Can Rename
 
-- [ ] Phase 4: Weather Can Rename
+- [x] Phase 4: Weather Can Rename
 
-**Status:** Planned
+**Status:** Complete
 
 **Goal:** Rename user-facing app references from WeatherTrend SG to Weather Can while preserving technical identifiers that should remain stable.
 
