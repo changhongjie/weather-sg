@@ -38,6 +38,7 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 
 ## Context
 
+- v1.0 MVP shipped on 2026-04-18.
 - The app is a vanilla HTML/CSS/JavaScript static PWA.
 - Local development runs with `python3 -m http.server 4173` through `npm run dev`.
 - Tests use Playwright and mock all external weather/image APIs.
@@ -47,6 +48,7 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 - `assets/fonts/Geist-Variable.woff2` vendors Geist Sans locally so the app does not rely on a runtime font CDN.
 - Phase 2 production smoke checks passed on 2026-04-18 from the Vercel origin with all six live sources rendering.
 - Phase 3 hardening decision completed on 2026-04-18. No v1 backend proxy, analytics, manual location selection, or install-guidance work is required before milestone completion.
+- Current planning focus is the next milestone. Pending candidates are the Weather Can rename, mockup-based UI refresh, observability, proxying, manual location selection, and install guidance.
 
 ## Constraints
 
@@ -87,4 +89,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-18 after Phase 3 hardening decision*
+*Last updated: 2026-04-18 after v1.0 milestone completion*

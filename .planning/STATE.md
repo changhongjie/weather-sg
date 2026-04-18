@@ -2,8 +2,8 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Milestone complete
-last_updated: "2026-04-18T18:53:28.520Z"
+status: v1.0 milestone complete
+last_updated: "2026-04-18T19:05:00.000Z"
 progress:
   total_phases: 3
   completed_phases: 3
@@ -16,10 +16,10 @@ progress:
 
 ## Project Reference
 
-See: `.planning/PROJECT.md` (updated 2026-04-17)
+See: `.planning/PROJECT.md` (updated 2026-04-18)
 
 **Core value:** The app must make the next 24 hours of weather, UV, AQI, and rain risk understandable within a few seconds on a phone.
-**Current focus:** Phase 2 — Production Mobile Verification
+**Current focus:** v1.0 shipped; next milestone not started.
 
 ## Workflow
 
@@ -33,11 +33,10 @@ See: `.planning/PROJECT.md` (updated 2026-04-17)
 
 ## Current Roadmap
 
-| Phase | Status | Next Action |
-|-------|--------|-------------|
-| 1. Vercel Static Deployment | Complete | Production URL ready: `https://weather-trend-sg.vercel.app` |
-| 2. Production Mobile Verification | Pending | Run `/gsd-discuss-phase 2` |
-| 3. Production Hardening Decision | Pending | Wait for Phase 2 |
+| Milestone | Status | Next Action |
+|-----------|--------|-------------|
+| v1.0 MVP | Complete | Archived in `.planning/milestones/` |
+| Next milestone | Not started | Run `/gsd-new-milestone` |
 
 ## Recent Decisions
 
@@ -45,6 +44,8 @@ See: `.planning/PROJECT.md` (updated 2026-04-17)
 - Keep app static and vanilla.
 - Treat production deployment and mobile verification as the next milestone.
 - Use `https://weather-trend-sg.vercel.app` as the Phase 2 production verification URL.
+- Keep browser-side weather API calls for v1 because production checks loaded all six sources from the Vercel origin.
+- Defer observability, backend proxying, manual location selection, and install guidance to v2 unless production evidence changes.
 
 ## Notes
 
@@ -52,6 +53,9 @@ See: `.planning/PROJECT.md` (updated 2026-04-17)
 - Dev server has been used locally at `http://127.0.0.1:4173/`.
 - `npm test` passed after the latest UI and font changes.
 - Phase 1 deployed to Vercel on 2026-04-17. Production smoke checks passed for app shell, static assets, Geist Sans, and `/sw.js` freshness.
+- Phase 2 production mobile verification passed on 2026-04-18.
+- Phase 3 hardening decision passed on 2026-04-18.
+- v1.0 milestone audit passed on 2026-04-18 with 13/13 requirements satisfied.
 
 ## Accumulated Context
 

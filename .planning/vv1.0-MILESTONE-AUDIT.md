@@ -29,7 +29,7 @@ nyquist:
 
 ## Result
 
-Milestone v1.0 passed audit. All v1 requirements are checked in `REQUIREMENTS.md`, verified in phase verification reports, and covered by completed phase summaries. No critical requirement, integration, or end-to-end flow gaps were found.
+Milestone v1.0 passed audit. All v1 requirements are checked in the requirements archive, verified in phase verification reports, and covered by completed phase summaries. No critical requirement, integration, or end-to-end flow gaps were found.
 
 Nyquist validation was skipped because `.planning/config.json` sets `workflow.nyquist_validation` to `false`.
 
