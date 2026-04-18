@@ -69,6 +69,54 @@ test("renders blended 24-hour weather, UV, and AQI trends", async ({ page }) => 
   expect(errors).toEqual([]);
 });
 
+test("has no page-level horizontal overflow and scrollable charts on mobile", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile", "Mobile viewport requirement");
+
+  await page.goto("/");
+  await expect(page.locator("#status")).toContainText("6 live sources blended");
+
+  const pageMetrics = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth
+  }));
+  expect(pageMetrics.scrollWidth).toBeLessThanOrEqual(pageMetrics.clientWidth);
+
+  const chartScrolls = page.locator(".chart-scroll");
+  await expect(chartScrolls).toHaveCount(3);
+
+  for (let index = 0; index < 3; index += 1) {
+    const metrics = await chartScrolls.nth(index).evaluate(element => {
+      element.scrollLeft = element.scrollWidth;
+      return {
+        scrollWidth: element.scrollWidth,
+        clientWidth: element.clientWidth,
+        scrollLeft: element.scrollLeft,
+        axisValues: Array.from(element.querySelectorAll(".axis-value")).map(node => node.textContent?.trim())
+      };
+    });
+
+    expect(metrics.scrollWidth).toBeGreaterThan(metrics.clientWidth);
+    expect(metrics.scrollLeft).toBeGreaterThan(0);
+    expect(metrics.axisValues.filter(Boolean).length).toBeGreaterThanOrEqual(3);
+  }
+});
+
+test("refresh forecast reloads without layout shift", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#status")).toContainText("6 live sources blended");
+  const beforeWidth = await page.locator(".app-shell").evaluate(element => element.getBoundingClientRect().width);
+
+  const refreshRequest = page.waitForRequest(request => (
+    request.url().startsWith("https://api.open-meteo.com/v1/forecast?")
+  ));
+  await page.getByRole("button", { name: "Refresh forecast" }).click();
+  await refreshRequest;
+  await expect(page.locator("#status")).toContainText("6 live sources blended");
+
+  const afterWidth = await page.locator(".app-shell").evaluate(element => element.getBoundingClientRect().width);
+  expect(Math.abs(afterWidth - beforeWidth)).toBeLessThanOrEqual(1);
+});
+
 test("uses saved forecast when live APIs are unavailable", async ({ page }) => {
   await page.addInitScript(snapshot => {
     window.localStorage.setItem("weather-trend-snapshot", JSON.stringify(snapshot));
@@ -103,6 +151,27 @@ test("uses saved forecast when live APIs are unavailable", async ({ page }) => {
   await expect(page.locator("#status")).toContainText("Showing saved forecast");
   await expect(page.locator("#current-temp")).toContainText("29C");
   await expect(page.locator(".hour-card")).toHaveCount(24);
+  await expect(page.locator(".source-list")).toContainText("Saved source");
+  await expect(page.locator(".source-list")).toContainText("Live");
+});
+
+test("falls back to Singapore when navigator.geolocation is denied", async ({ page, context }) => {
+  await context.clearPermissions();
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "geolocation", {
+      configurable: true,
+      value: {
+        getCurrentPosition(success, error) {
+          error({ code: 1, message: "Permission denied" });
+        }
+      }
+    });
+  });
+
+  await page.goto("/");
+
+  await expect(page.locator("#location")).toContainText("Singapore");
+  await expect(page.locator("#status")).toContainText("live sources blended");
 });
 
 function openMeteoForecast(temps, codes, rainChance, uv) {
