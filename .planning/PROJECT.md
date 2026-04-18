@@ -22,10 +22,10 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 - ✓ Playwright tests cover desktop and mobile rendering with mocked APIs — existing
 - ✓ Static PWA is deployed on Vercel and reachable at `https://weather-trend-sg.vercel.app` — validated in Phase 1
 - ✓ Vercel serves the app from the repository root with `/sw.js` freshness headers and local Geist Sans assets — validated in Phase 1
+- ✓ Production mobile behavior is verified for overflow, chart scrolling, 12-hour labels, refresh, NEA range, geolocation denial, cached fallback, and source health — validated in Phase 2
 
 ### Active
 
-- [ ] Verify production behavior on a real mobile URL, including service worker registration, live API access, chart scrolling, and fallback behavior.
 - [ ] Preserve mobile data readability as the default design constraint for future changes.
 
 ### Out of Scope
@@ -45,6 +45,7 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 - The current deployment recommendation is Vercel Hobby because the user already has a Vercel account and the app is static.
 - `vercel.json` already contains static headers for service worker freshness and `X-Content-Type-Options`.
 - `assets/fonts/Geist-Variable.woff2` vendors Geist Sans locally so the app does not rely on a runtime font CDN.
+- Phase 2 production smoke checks passed on 2026-04-18 from the Vercel origin with all six live sources rendering.
 
 ## Constraints
 
@@ -63,8 +64,8 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 | Keep the app vanilla/static | Current scope does not need a framework or server runtime | ✓ Good |
 | Vendor Geist Sans locally | Keeps typography consistent and deployable as static assets | ✓ Good |
 | Separate temperature, UV, and AQI charts | Independent y-axes make mobile chart values readable | ✓ Good |
-| Use browser-side weather API requests | Simplest implementation; no backend maintenance | — Pending |
-| Use `https://weather-trend-sg.vercel.app` for production verification | Vercel assigned this production alias after Phase 1 deployment | ✓ Active handoff |
+| Use browser-side weather API requests | Simplest implementation; production smoke checks loaded all six live sources from Vercel origin | ✓ Acceptable for now |
+| Use `https://weather-trend-sg.vercel.app` for production verification | Vercel assigned this production alias after Phase 1 deployment | ✓ Validated in Phase 2 |
 
 ## Evolution
 
@@ -84,4 +85,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-17 after Phase 1 deployment*
+*Last updated: 2026-04-18 after Phase 2 production mobile verification*

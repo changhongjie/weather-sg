@@ -9,12 +9,14 @@
 | Phase | Status | Goal | Requirements |
 |-------|--------|------|--------------|
 | 1 | Complete | Deploy the static PWA to Vercel and make it reachable from a phone | DEPL-01, DEPL-02, DEPL-03, DEPL-04, RELY-04 |
-| 2 | Pending | Verify the deployed mobile experience end-to-end | MOBL-01, MOBL-02, MOBL-03, MOBL-04, MOBL-05, RELY-01, RELY-02, RELY-03 |
+| 2 | Complete | Verify the deployed mobile experience end-to-end | MOBL-01, MOBL-02, MOBL-03, MOBL-04, MOBL-05, RELY-01, RELY-02, RELY-03 |
 | 3 | Pending | Decide whether production hardening is needed after real use | v2 discovery |
 
 **Coverage:** 13/13 v1 requirements mapped.
 
 ## Phase 1: Vercel Static Deployment
+
+- [x] Phase 1: Vercel Static Deployment (completed 2026-04-17)
 
 **Status:** Complete
 
@@ -42,6 +44,12 @@
 - Run a quick production smoke test.
 
 ## Phase 2: Production Mobile Verification
+
+- [x] Phase 2: Production Mobile Verification (completed 2026-04-18)
+
+**Status:** Complete
+
+**Completed:** 2026-04-18
 
 **Goal:** Confirm the deployed app delivers the intended mobile weather experience under real production conditions.
 
@@ -92,14 +100,14 @@
 | DEPL-03 | Phase 1 | Complete |
 | DEPL-04 | Phase 1 | Complete |
 | RELY-04 | Phase 1 | Complete |
-| MOBL-01 | Phase 2 | Pending |
-| MOBL-02 | Phase 2 | Pending |
-| MOBL-03 | Phase 2 | Pending |
-| MOBL-04 | Phase 2 | Pending |
-| MOBL-05 | Phase 2 | Pending |
-| RELY-01 | Phase 2 | Pending |
-| RELY-02 | Phase 2 | Pending |
-| RELY-03 | Phase 2 | Pending |
+| MOBL-01 | Phase 2 | Complete |
+| MOBL-02 | Phase 2 | Complete |
+| MOBL-03 | Phase 2 | Complete |
+| MOBL-04 | Phase 2 | Complete |
+| MOBL-05 | Phase 2 | Complete |
+| RELY-01 | Phase 2 | Complete |
+| RELY-02 | Phase 2 | Complete |
+| RELY-03 | Phase 2 | Complete |
 
 ---
 *Roadmap created: 2026-04-17*
