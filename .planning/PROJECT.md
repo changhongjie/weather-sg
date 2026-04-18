@@ -27,6 +27,8 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 ### Active
 
 - [ ] Preserve mobile data readability as the default design constraint for future changes.
+- [ ] Rename user-facing app references to Weather Can while preserving stable technical identifiers.
+- [ ] Refresh the mobile UI from the supplied mockup without adding framework dependencies or regressing weather/fallback behavior.
 
 ### Out of Scope
 
@@ -48,7 +50,7 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 - `assets/fonts/Geist-Variable.woff2` vendors Geist Sans locally so the app does not rely on a runtime font CDN.
 - Phase 2 production smoke checks passed on 2026-04-18 from the Vercel origin with all six live sources rendering.
 - Phase 3 hardening decision completed on 2026-04-18. No v1 backend proxy, analytics, manual location selection, or install-guidance work is required before milestone completion.
-- Current planning focus is the next milestone. Pending candidates are the Weather Can rename, mockup-based UI refresh, observability, proxying, manual location selection, and install guidance.
+- Current planning focus is v1.1 Brand and UI Refresh: Weather Can rename plus mockup-based mobile UI refresh.
 
 ## Constraints
 
@@ -89,4 +91,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-18 after v1.0 milestone completion*
+*Last updated: 2026-04-19 after promoting pending todos to roadmap*

@@ -2,8 +2,8 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: v1.0 milestone complete
-last_updated: "2026-04-18T19:05:00.000Z"
+status: v1.1 planned
+last_updated: "2026-04-19T00:00:00.000Z"
 progress:
   total_phases: 3
   completed_phases: 3
@@ -19,7 +19,7 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-04-18)
 
 **Core value:** The app must make the next 24 hours of weather, UV, AQI, and rain risk understandable within a few seconds on a phone.
-**Current focus:** v1.0 shipped; next milestone not started.
+**Current focus:** v1.1 Brand and UI Refresh planning.
 
 ## Workflow
 
@@ -36,7 +36,7 @@ See: `.planning/PROJECT.md` (updated 2026-04-18)
 | Milestone | Status | Next Action |
 |-----------|--------|-------------|
 | v1.0 MVP | Complete | Archived in `.planning/milestones/` |
-| Next milestone | Not started | Run `/gsd-new-milestone` |
+| v1.1 Brand and UI Refresh | Planned | Start Phase 4 or Phase 5 planning |
 
 ## Recent Decisions
 
@@ -46,6 +46,7 @@ See: `.planning/PROJECT.md` (updated 2026-04-18)
 - Use `https://weather-trend-sg.vercel.app` as the Phase 2 production verification URL.
 - Keep browser-side weather API calls for v1 because production checks loaded all six sources from the Vercel origin.
 - Defer observability, backend proxying, manual location selection, and install guidance to v2 unless production evidence changes.
+- Promote pending todos for Weather Can rename and mockup UI refresh into the v1.1 roadmap.
 
 ## Notes
 
