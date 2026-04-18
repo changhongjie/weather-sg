@@ -7,45 +7,58 @@
 }
 
 :root {
-  color-scheme: light;
-  --paper: #f7f8fa;
-  --ink: #18181b;
-  --muted: #71717a;
-  --line: #e4e4e7;
-  --panel: #ffffff;
-  --panel-soft: #f4f4f5;
-  --green: #197a55;
-  --yellow: #b36b00;
-  --red: #bb3e3e;
-  --cyan: #247c94;
-  --sun: #d08a16;
-  --violet: #6b5fb5;
-  --shadow: 0 1px 2px rgba(24, 24, 27, 0.05);
+  color-scheme: dark;
+  --space: #050b14;
+  --space-2: #071322;
+  --panel: #0d1b2b;
+  --panel-soft: #102235;
+  --ink: #f5f9ff;
+  --muted: #8d99aa;
+  --line: rgba(29, 224, 233, 0.48);
+  --line-soft: rgba(141, 153, 170, 0.18);
+  --cyan: #18f4f2;
+  --cyan-soft: rgba(24, 244, 242, 0.16);
+  --green: #39d98a;
+  --yellow: #f3c75f;
+  --red: #ff6b6b;
+  --violet: #9aa7ff;
+  --shadow: 0 18px 60px rgba(0, 0, 0, 0.38);
+  --glow: 0 0 22px rgba(24, 244, 242, 0.24);
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  min-width: 0;
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0)),
-    var(--paper);
+    radial-gradient(circle at 50% 0%, rgba(29, 73, 103, 0.28), transparent 42rem),
+    linear-gradient(180deg, #020712, var(--space));
   color: var(--ink);
   font-family: "Geist Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 button {
-  border: 1px solid var(--ink);
-  border-radius: 8px;
-  background: var(--ink);
-  color: white;
   min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--cyan-soft);
+  color: var(--ink);
   padding: 0 16px;
   font: inherit;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
 }
 
@@ -56,7 +69,7 @@ button:disabled {
 
 button.ghost {
   background: transparent;
-  color: var(--ink);
+  color: var(--cyan);
 }
 
 .icon-button {
@@ -78,9 +91,18 @@ button.ghost {
 }
 
 .app-shell {
-  width: min(1120px, calc(100% - 32px));
+  position: relative;
+  width: min(430px, 100%);
+  min-height: 100vh;
   margin: 0 auto;
-  padding: 26px 0 40px;
+  padding: 44px 24px 118px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(20, 67, 98, 0.34), transparent 18rem),
+    linear-gradient(180deg, #071121 0%, #06101d 54%, #040a14 100%);
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: var(--shadow);
+  overflow-x: clip;
 }
 
 .topbar,
@@ -91,27 +113,32 @@ button.ghost {
 }
 
 .topbar {
-  position: relative;
   justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 18px;
-  padding-right: 56px;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.brand-block {
+  min-width: 0;
 }
 
 .actions {
   gap: 10px;
-  position: absolute;
-  top: 0;
-  right: 0;
+  flex: 0 0 auto;
 }
 
+.location-kicker,
 .eyebrow {
-  margin: 0 0 4px;
+  margin: 0 0 8px;
   color: var(--muted);
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.34em;
   text-transform: uppercase;
+}
+
+.location-kicker {
+  color: var(--ink);
 }
 
 h1,
@@ -122,14 +149,15 @@ p {
 
 h1 {
   margin-bottom: 6px;
-  font-size: 4.25rem;
-  line-height: 0.94;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.1;
   letter-spacing: 0;
 }
 
 h2 {
   margin-bottom: 0;
-  font-size: 2rem;
+  font-size: 1.1rem;
   letter-spacing: 0;
 }
 
@@ -139,9 +167,14 @@ h2 {
   color: var(--muted);
 }
 
+#location {
+  margin: 0;
+  font-size: 0.82rem;
+}
+
 main {
   display: grid;
-  gap: 16px;
+  gap: 22px;
   min-width: 0;
 }
 
@@ -150,16 +183,13 @@ main {
 .risk-card {
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--panel);
-  box-shadow: var(--shadow);
+  background: rgba(13, 27, 43, 0.82);
+  box-shadow: inset 0 0 0 1px rgba(24, 244, 242, 0.04), var(--glow);
 }
 
 .hero {
-  min-height: 260px;
-  padding: clamp(22px, 5vw, 44px);
-  background:
-    linear-gradient(135deg, rgba(36, 124, 148, 0.12), rgba(25, 122, 85, 0.1), rgba(208, 138, 22, 0.1)),
-    var(--panel);
+  min-height: 264px;
+  padding: 34px 26px 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -167,42 +197,53 @@ main {
 
 .hero-copy {
   display: grid;
-  grid-template-columns: minmax(112px, auto) 1fr;
-  align-items: end;
-  gap: clamp(18px, 5vw, 34px);
+  grid-template-columns: minmax(0, 1fr) 116px;
+  align-items: center;
+  gap: 18px;
+}
+
+.temperature-cluster {
+  min-width: 0;
 }
 
 #current-temp {
-  font-size: 8rem;
-  line-height: 0.82;
-  font-weight: 900;
+  display: block;
   color: var(--cyan);
+  font-size: 6rem;
+  line-height: 0.88;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-shadow: 0 0 22px rgba(24, 244, 242, 0.42);
 }
 
 #current-condition {
   margin-bottom: 10px;
+  color: var(--ink);
+  font-size: 1.05rem;
 }
 
 #current-meta,
 .status,
 .updated {
   margin-bottom: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
 }
 
 .status {
-  margin-top: 30px;
-  font-weight: 700;
+  margin-top: 22px;
+  font-weight: 800;
 }
 
 .risk-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
 }
 
 .risk-card {
-  min-height: 142px;
-  padding: 18px;
+  min-height: 122px;
+  padding: 18px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -213,28 +254,41 @@ main {
   color: var(--muted);
 }
 
+.risk-card span {
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
 .risk-card strong {
-  font-size: 1.45rem;
+  color: var(--cyan);
+  font-size: clamp(1.05rem, 5.4vw, 1.35rem);
+  line-height: 1.16;
+  overflow-wrap: anywhere;
+}
+
+.risk-card small {
+  font-size: 0.74rem;
+  line-height: 1.35;
 }
 
 .risk-card.good {
-  border-top: 5px solid var(--green);
+  border-color: rgba(57, 217, 138, 0.58);
 }
 
 .risk-card.warning {
-  border-top: 5px solid var(--yellow);
+  border-color: rgba(243, 199, 95, 0.7);
 }
 
 .risk-card.danger {
-  border-top: 5px solid var(--red);
+  border-color: rgba(255, 107, 107, 0.72);
 }
 
 .risk-card.neutral {
-  border-top: 5px solid var(--muted);
+  border-color: var(--line);
 }
 
 .panel {
-  padding: clamp(18px, 4vw, 28px);
+  padding: 22px 18px;
   min-width: 0;
 }
 
@@ -244,16 +298,20 @@ main {
   margin-bottom: 18px;
 }
 
+.trend-panel {
+  min-height: 430px;
+}
+
 .trend-chart {
   display: grid;
-  gap: 14px;
+  gap: 18px;
   min-width: 0;
   overflow: hidden;
 }
 
 .metric-chart {
   display: grid;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -265,24 +323,16 @@ main {
 }
 
 .metric-heading span {
+  color: var(--muted);
+  font-size: 0.74rem;
   font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .metric-heading strong {
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-.metric-chart.temp .metric-heading span {
   color: var(--cyan);
-}
-
-.metric-chart.uv .metric-heading span {
-  color: var(--sun);
-}
-
-.metric-chart.aqi .metric-heading span {
-  color: var(--violet);
+  font-size: 0.88rem;
 }
 
 .chart-scroll {
@@ -292,37 +342,38 @@ main {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   padding-bottom: 8px;
-  scrollbar-color: var(--line) transparent;
+  scrollbar-color: var(--cyan) transparent;
   scrollbar-width: thin;
   scroll-snap-type: x proximity;
 }
 
 .chart-scroll:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--cyan);
   outline-offset: 3px;
 }
 
 .trend-chart svg {
   display: block;
-  width: 1040px;
+  width: 980px;
   max-width: none;
   height: auto;
 }
 
 .trend-chart rect {
-  fill: #f8fafc;
+  fill: rgba(255, 255, 255, 0.02);
 }
 
 .grid-line {
-  stroke: var(--line);
+  stroke: rgba(141, 153, 170, 0.22);
   stroke-width: 1;
 }
 
 .trend-line {
   fill: none;
-  stroke-width: 4;
+  stroke-width: 5;
   stroke-linecap: round;
   stroke-linejoin: round;
+  filter: drop-shadow(0 0 8px rgba(24, 244, 242, 0.56));
 }
 
 .trend-line.temp {
@@ -330,7 +381,7 @@ main {
 }
 
 .trend-line.uv {
-  stroke: var(--sun);
+  stroke: var(--yellow);
 }
 
 .trend-line.aqi {
@@ -342,7 +393,7 @@ main {
 }
 
 .metric-chart.uv stop {
-  stop-color: var(--sun);
+  stop-color: var(--yellow);
 }
 
 .metric-chart.aqi stop {
@@ -367,7 +418,7 @@ main {
 .hourly {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(148px, 1fr);
+  grid-auto-columns: minmax(142px, 1fr);
   gap: 12px;
   overflow-x: auto;
   padding-bottom: 8px;
@@ -376,14 +427,14 @@ main {
 
 .hour-card {
   scroll-snap-align: start;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-soft);
   border-radius: 8px;
   padding: 14px;
   min-height: 238px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background: #f8fafc;
+  background: rgba(255, 255, 255, 0.035);
 }
 
 .hour-card img {
@@ -397,6 +448,7 @@ main {
 }
 
 .hour-card strong {
+  color: var(--cyan);
   font-size: 1.35rem;
 }
 
@@ -414,7 +466,7 @@ main {
 
 .hour-card div {
   border-radius: 8px;
-  background: white;
+  background: rgba(255, 255, 255, 0.045);
   padding: 8px 6px;
 }
 
@@ -430,7 +482,7 @@ main {
 
 .source-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: 1fr;
   gap: 10px;
   padding: 0;
   margin: 0;
@@ -438,10 +490,10 @@ main {
 }
 
 .source-list li {
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-soft);
   border-radius: 8px;
   padding: 12px;
-  background: #f8fafc;
+  background: rgba(255, 255, 255, 0.035);
   display: grid;
   gap: 4px;
 }
@@ -458,96 +510,146 @@ main {
   color: var(--muted);
 }
 
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 10;
+  width: min(430px, 100%);
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  padding: 14px 22px 18px;
+  border-top: 1px solid var(--line-soft);
+  background: rgba(4, 10, 20, 0.94);
+  backdrop-filter: blur(14px);
+}
+
+.nav-item {
+  min-width: 0;
+  min-height: 54px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  text-decoration: none;
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  padding: 4px;
+  font: inherit;
+}
+
+.nav-item span {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.nav-item strong {
+  font-size: 0.72rem;
+}
+
+.nav-item.active {
+  color: var(--cyan);
+  text-shadow: 0 0 10px rgba(24, 244, 242, 0.42);
+}
+
 .is-loading .hero,
 .is-loading .panel,
 .is-loading .risk-card {
   opacity: 0.72;
 }
 
-@media (max-width: 760px) {
-  .app-shell {
-    width: 100%;
-    padding: 14px 10px 30px;
-  }
-
-  .topbar,
-  .section-title {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .actions {
-    width: auto;
-  }
-
-  .panel,
-  .risk-card {
-    box-shadow: none;
-  }
-
-  .panel {
-    padding: 16px 12px;
-  }
-
-  .hero {
-    min-height: 230px;
-    padding: 22px 16px;
-    box-shadow: none;
-  }
-
-  .hero-copy {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
-
-  h1 {
-    font-size: 2.55rem;
-  }
-
-  h2 {
-    font-size: 1.45rem;
-  }
-
-  #current-temp {
-    font-size: 5.4rem;
-  }
-
-  .risk-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .risk-card {
-    min-height: 132px;
-  }
-
-  .metric-heading {
+@media (min-width: 760px) {
+  body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(116px, max-content);
-    align-items: start;
-    width: 100%;
+    place-items: start center;
+    padding: 28px 0;
   }
 
-  .metric-heading span,
-  .metric-heading strong {
-    min-width: 0;
+  .app-shell {
+    min-height: calc(100vh - 56px);
+    border: 8px solid #202b3a;
+    border-radius: 52px;
+    overflow: hidden;
   }
 
-  .metric-heading strong {
-    text-align: right;
-    white-space: normal;
-  }
-
-  .chart-scroll {
-    margin-right: -12px;
-    padding-right: 12px;
-  }
-
-  .trend-chart svg {
-    width: 980px;
+  .bottom-nav {
+    border-radius: 0 0 40px 40px;
   }
 }
 
 @media (max-width: 430px) {
+  .app-shell {
+    padding: 38px 14px 112px;
+  }
+
+  .topbar {
+    gap: 12px;
+  }
+
+  .location-kicker {
+    font-size: 0.72rem;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+
+  .hero {
+    min-height: 238px;
+    padding: 28px 20px 20px;
+  }
+
+  .hero-copy {
+    grid-template-columns: 1fr;
+  }
+
+  #current-temp {
+    font-size: 5.3rem;
+  }
+
+  .risk-grid {
+    gap: 10px;
+  }
+
+  .risk-card {
+    min-height: 118px;
+    padding: 14px 10px;
+  }
+
+  .risk-card strong {
+    font-size: 1.05rem;
+  }
+
+  .panel {
+    padding: 20px 14px;
+  }
+
+  .trend-chart svg {
+    width: 940px;
+  }
+
+  .metric-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(108px, max-content);
+    align-items: start;
+    width: 100%;
+  }
+
+  .metric-heading strong {
+    text-align: right;
+  }
+}
+
+@media (max-width: 360px) {
   .risk-grid {
     grid-template-columns: 1fr;
   }

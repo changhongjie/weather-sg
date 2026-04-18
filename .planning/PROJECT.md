@@ -1,8 +1,8 @@
-# WeatherTrend SG
+# Weather Can
 
 ## What This Is
 
-WeatherTrend SG is a mobile-first progressive web app for checking the next 24 hours of Singapore-area weather. It blends multiple live forecast sources into a simple phone-friendly view of current conditions, hourly temperature, UV, AQI, rain risk, and source health.
+Weather Can is a mobile-first progressive web app for checking the next 24 hours of Singapore-area weather. It blends multiple live forecast sources into a simple phone-friendly view of current conditions, hourly temperature, UV, AQI, rain risk, and source health.
 
 The app is for quick personal use on a phone: open the link, scan the next-day risks, and decide when to go outside or take precautions.
 
@@ -22,10 +22,12 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 - ✓ Playwright tests cover desktop and mobile rendering with mocked APIs — existing
 - ✓ Static PWA is deployed on Vercel and reachable at `https://weather-trend-sg.vercel.app` — validated in Phase 1
 - ✓ Vercel serves the app from the repository root with `/sw.js` freshness headers and local Geist Sans assets — validated in Phase 1
+- ✓ Production mobile behavior is verified for overflow, chart scrolling, 12-hour labels, refresh, NEA range, geolocation denial, cached fallback, and source health — validated in Phase 2
+- ✓ User-facing app references use Weather Can while stable technical identifiers remain unchanged — validated in Phase 4
+- ✓ Mobile UI follows the supplied dark Singapore dashboard mockup while preserving live data and fallback behavior — validated in Phase 5
 
 ### Active
 
-- [ ] Verify production behavior on a real mobile URL, including service worker registration, live API access, chart scrolling, and fallback behavior.
 - [ ] Preserve mobile data readability as the default design constraint for future changes.
 
 ### Out of Scope
@@ -38,6 +40,7 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 
 ## Context
 
+- v1.0 MVP shipped on 2026-04-18.
 - The app is a vanilla HTML/CSS/JavaScript static PWA.
 - Local development runs with `python3 -m http.server 4173` through `npm run dev`.
 - Tests use Playwright and mock all external weather/image APIs.
@@ -45,6 +48,9 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 - The current deployment recommendation is Vercel Hobby because the user already has a Vercel account and the app is static.
 - `vercel.json` already contains static headers for service worker freshness and `X-Content-Type-Options`.
 - `assets/fonts/Geist-Variable.woff2` vendors Geist Sans locally so the app does not rely on a runtime font CDN.
+- Phase 2 production smoke checks passed on 2026-04-18 from the Vercel origin with all six live sources rendering.
+- Phase 3 hardening decision completed on 2026-04-18. No v1 backend proxy, analytics, manual location selection, or install-guidance work is required before milestone completion.
+- Current planning focus is post-v1.1 follow-up selection.
 
 ## Constraints
 
@@ -63,8 +69,11 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 | Keep the app vanilla/static | Current scope does not need a framework or server runtime | ✓ Good |
 | Vendor Geist Sans locally | Keeps typography consistent and deployable as static assets | ✓ Good |
 | Separate temperature, UV, and AQI charts | Independent y-axes make mobile chart values readable | ✓ Good |
-| Use browser-side weather API requests | Simplest implementation; no backend maintenance | — Pending |
-| Use `https://weather-trend-sg.vercel.app` for production verification | Vercel assigned this production alias after Phase 1 deployment | ✓ Active handoff |
+| Use browser-side weather API requests | Simplest implementation; production smoke checks loaded all six live sources from Vercel origin | ✓ Acceptable for now |
+| Use `https://weather-trend-sg.vercel.app` for production verification | Vercel assigned this production alias after Phase 1 deployment | ✓ Validated in Phase 2 |
+| Defer production hardening additions | Phase 2 found no production failures that justify adding runtime complexity before v1 completion | ✓ Decided in Phase 3 |
+| Preserve `weather-trend-sg` technical identifiers during rename | Existing Vercel, package, cache, and localStorage identifiers are stable deployment/runtime contracts | ✓ Decided in Phase 4 |
+| Keep the mockup refresh static and vanilla | The dark dashboard refresh did not require a framework or build pipeline | ✓ Validated in Phase 5 |
 
 ## Evolution
 
@@ -84,4 +93,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-17 after Phase 1 deployment*
+*Last updated: 2026-04-19 after Phase 5 mockup UI refresh*

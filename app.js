@@ -338,7 +338,6 @@ function render(message) {
   ].filter(Boolean).join(" ");
 
   els.riskGrid.innerHTML = [
-    riskCard("Weather", now.condition, `Hottest around ${hourLabel(hottest.time)} at ${Math.round(hottest.temp)}C`, weatherTone(now.code)),
     riskCard("UV", uvLabel(peakUv.uv), `Peak ${formatValue(peakUv.uv, 1)} near ${hourLabel(peakUv.time)}`, uvTone(peakUv.uv)),
     riskCard("AQI", aqiLabel(peakAqi.aqi), `Peak ${formatValue(peakAqi.aqi, 0)} near ${hourLabel(peakAqi.time)}`, aqiTone(peakAqi.aqi)),
     riskCard("Rain", rainLabel(wettest.rainChance), `${formatValue(wettest.rainChance, 0)}% chance near ${hourLabel(wettest.time)}`, rainTone(wettest.rainChance))

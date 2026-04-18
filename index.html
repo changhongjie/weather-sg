@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WeatherTrend SG</title>
+  <title>Weather Can</title>
   <meta name="description" content="24-hour weather, UV, and AQI trends from blended forecasts.">
   <meta name="theme-color" content="#f5f7f9">
   <link rel="manifest" href="/manifest.json">
@@ -13,10 +13,10 @@
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">Next 24 hours</p>
-        <h1>WeatherTrend SG</h1>
+    <header class="topbar" aria-label="Weather Can dashboard header">
+      <div class="brand-block">
+        <p class="location-kicker">SINGAPORE</p>
+        <h1>Weather Can</h1>
         <p id="location">Singapore  1.35, 103.82</p>
       </div>
       <div class="actions">
@@ -33,7 +33,9 @@
     <main>
       <section class="hero" aria-labelledby="current-condition">
         <div class="hero-copy">
-          <span id="current-temp">--</span>
+          <div class="temperature-cluster">
+            <span id="current-temp">--</span>
+          </div>
           <div>
             <h2 id="current-condition">Loading forecast</h2>
             <p id="current-meta">Blending live forecast sources.</p>
@@ -75,6 +77,25 @@
         <ul id="source-list" class="source-list"></ul>
       </section>
     </main>
+
+    <nav class="bottom-nav" aria-label="Primary sections">
+      <a href="#current-condition" class="nav-item active" aria-label="Home section">
+        <span aria-hidden="true">H</span>
+        <strong>Home</strong>
+      </a>
+      <a href="#hourly-heading" class="nav-item" aria-label="Hourly section">
+        <span aria-hidden="true">24</span>
+        <strong>Hourly</strong>
+      </a>
+      <a href="#sources-heading" class="nav-item" aria-label="Sources section">
+        <span aria-hidden="true">S</span>
+        <strong>Sources</strong>
+      </a>
+      <button class="nav-item nav-refresh" type="button" aria-label="Update from navigation" onclick="document.getElementById('refresh').click()">
+        <span aria-hidden="true">R</span>
+        <strong>Refresh</strong>
+      </button>
+    </nav>
   </div>
 
   <script src="/app.js" defer></script>

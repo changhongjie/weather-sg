@@ -1,4 +1,4 @@
-# WeatherTrend SG
+# Weather Can
 
 Lightweight weather PWA for the next 24 hours.
 
