@@ -46,6 +46,7 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 - `vercel.json` already contains static headers for service worker freshness and `X-Content-Type-Options`.
 - `assets/fonts/Geist-Variable.woff2` vendors Geist Sans locally so the app does not rely on a runtime font CDN.
 - Phase 2 production smoke checks passed on 2026-04-18 from the Vercel origin with all six live sources rendering.
+- Phase 3 hardening decision completed on 2026-04-18. No v1 backend proxy, analytics, manual location selection, or install-guidance work is required before milestone completion.
 
 ## Constraints
 
@@ -66,6 +67,7 @@ The app must make the next 24 hours of weather, UV, AQI, and rain risk understan
 | Separate temperature, UV, and AQI charts | Independent y-axes make mobile chart values readable | ✓ Good |
 | Use browser-side weather API requests | Simplest implementation; production smoke checks loaded all six live sources from Vercel origin | ✓ Acceptable for now |
 | Use `https://weather-trend-sg.vercel.app` for production verification | Vercel assigned this production alias after Phase 1 deployment | ✓ Validated in Phase 2 |
+| Defer production hardening additions | Phase 2 found no production failures that justify adding runtime complexity before v1 completion | ✓ Decided in Phase 3 |
 
 ## Evolution
 
@@ -85,4 +87,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-18 after Phase 2 production mobile verification*
+*Last updated: 2026-04-18 after Phase 3 hardening decision*
