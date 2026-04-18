@@ -36,7 +36,7 @@ See: `.planning/PROJECT.md` (updated 2026-04-19)
 | Milestone | Status | Next Action |
 |-----------|--------|-------------|
 | v1.0 MVP | Complete | Archived in `.planning/milestones/` |
-| v1.1 Brand and UI Refresh | Complete | Run milestone lifecycle |
+| v1.1 Brand and UI Refresh | Complete | Archived in `.planning/milestones/` |
 
 ## Recent Decisions
 

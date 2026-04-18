@@ -19,3 +19,24 @@
 - `.planning/milestones/v1.0-MILESTONE-AUDIT.md`
 
 ---
+
+## v1.1 Brand and UI Refresh (Shipped: 2026-04-19)
+
+**Phases completed:** 2 phases, 2 plans
+
+**Audit:** Passed, 5/5 v1.1 requirements satisfied
+
+**Key accomplishments:**
+
+- Renamed the user-facing app to Weather Can while preserving stable `weather-trend-sg` technical identifiers.
+- Refreshed the mobile UI into a dark Singapore dashboard matching the supplied mockup hierarchy.
+- Preserved live weather, cached fallback, source health, refresh, NEA context, Singapore fallback, and mobile no-overflow coverage.
+
+**Archives:**
+
+- `.planning/milestones/v1.1-ROADMAP.md`
+- `.planning/milestones/v1.1-REQUIREMENTS.md`
+- `.planning/milestones/v1.1-MILESTONE-AUDIT.md`
+- `.planning/milestones/v1.1-phases/`
+
+---
