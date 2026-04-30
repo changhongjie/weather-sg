@@ -81,8 +81,8 @@ button.ghost {
 }
 
 .icon-button svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -95,7 +95,7 @@ button.ghost {
   width: min(430px, 100%);
   min-height: 100vh;
   margin: 0 auto;
-  padding: 44px 24px 118px;
+  padding: 44px 24px 52px;
   background:
     radial-gradient(circle at 50% 18%, rgba(20, 67, 98, 0.34), transparent 18rem),
     linear-gradient(180deg, #071121 0%, #06101d 54%, #040a14 100%);
@@ -161,15 +161,9 @@ h2 {
   letter-spacing: 0;
 }
 
-#location,
 .status,
 .updated {
   color: var(--muted);
-}
-
-#location {
-  margin: 0;
-  font-size: 0.82rem;
 }
 
 main {
@@ -237,7 +231,7 @@ main {
 
 .risk-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -299,7 +293,7 @@ main {
 }
 
 .trend-panel {
-  min-height: 430px;
+  min-height: 560px;
 }
 
 .trend-chart {
@@ -388,6 +382,10 @@ main {
   stroke: var(--violet);
 }
 
+.trend-line.humidity {
+  stroke: #39d98a;
+}
+
 .metric-chart.temp stop {
   stop-color: var(--cyan);
 }
@@ -398,6 +396,10 @@ main {
 
 .metric-chart.aqi stop {
   stop-color: var(--violet);
+}
+
+.metric-chart.humidity stop {
+  stop-color: #39d98a;
 }
 
 .trend-chart text {
@@ -460,7 +462,7 @@ main {
 .hour-card dl {
   margin: auto 0 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 6px;
 }
 
@@ -510,55 +512,47 @@ main {
   color: var(--muted);
 }
 
-.bottom-nav {
-  position: fixed;
-  left: 50%;
-  bottom: 0;
-  z-index: 10;
-  width: min(430px, 100%);
-  transform: translateX(-50%);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0;
-  padding: 14px 22px 18px;
-  border-top: 1px solid var(--line-soft);
-  background: rgba(4, 10, 20, 0.94);
-  backdrop-filter: blur(14px);
-}
-
-.nav-item {
+.sources-disclosure {
   min-width: 0;
-  min-height: 54px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--muted);
-  text-decoration: none;
+}
+
+.sources-disclosure summary {
+  list-style: none;
+  cursor: pointer;
   display: grid;
-  place-items: center;
-  gap: 4px;
-  padding: 4px;
-  font: inherit;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 12px;
 }
 
-.nav-item span {
-  width: 26px;
-  height: 26px;
-  display: grid;
-  place-items: center;
-  border: 1px solid currentColor;
+.sources-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.sources-disclosure summary::after {
+  content: "+";
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  font-size: 0.72rem;
-  font-weight: 900;
-}
-
-.nav-item strong {
-  font-size: 0.72rem;
-}
-
-.nav-item.active {
   color: var(--cyan);
-  text-shadow: 0 0 10px rgba(24, 244, 242, 0.42);
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.sources-disclosure[open] summary {
+  margin-bottom: 18px;
+}
+
+.sources-disclosure[open] summary::after {
+  content: "-";
+}
+
+.sources-disclosure .eyebrow {
+  margin-bottom: 0;
 }
 
 .is-loading .hero,
@@ -581,14 +575,11 @@ main {
     overflow: hidden;
   }
 
-  .bottom-nav {
-    border-radius: 0 0 40px 40px;
-  }
 }
 
 @media (max-width: 430px) {
   .app-shell {
-    padding: 38px 14px 112px;
+    padding: 38px 14px 46px;
   }
 
   .topbar {
@@ -646,11 +637,5 @@ main {
 
   .metric-heading strong {
     text-align: right;
-  }
-}
-
-@media (max-width: 360px) {
-  .risk-grid {
-    grid-template-columns: 1fr;
   }
 }

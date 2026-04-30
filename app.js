@@ -13,7 +13,6 @@ const state = {
 
 const els = {
   status: document.querySelector("#status"),
-  location: document.querySelector("#location"),
   refresh: document.querySelector("#refresh"),
   updated: document.querySelector("#updated"),
   currentTemp: document.querySelector("#current-temp"),
@@ -115,6 +114,7 @@ async function fetchAllSources(lat, lon) {
     weatherSource("Open-Meteo Best Match", openMeteoUrl("/v1/forecast", lat, lon, [
       "temperature_2m",
       "apparent_temperature",
+      "relative_humidity_2m",
       "weather_code",
       "precipitation_probability",
       "precipitation",
@@ -124,6 +124,7 @@ async function fetchAllSources(lat, lon) {
     weatherSource("Open-Meteo GFS", openMeteoUrl("/v1/gfs", lat, lon, [
       "temperature_2m",
       "apparent_temperature",
+      "relative_humidity_2m",
       "weather_code",
       "precipitation_probability",
       "precipitation",
@@ -132,6 +133,7 @@ async function fetchAllSources(lat, lon) {
     weatherSource("Open-Meteo ECMWF", openMeteoUrl("/v1/ecmwf", lat, lon, [
       "temperature_2m",
       "apparent_temperature",
+      "relative_humidity_2m",
       "weather_code",
       "precipitation",
       "cloud_cover"
@@ -223,6 +225,7 @@ function parseOpenMeteo(payload) {
     time: toEpochHour(time),
     temp: numberAt(hourly.temperature_2m, index),
     feels: numberAt(hourly.apparent_temperature, index),
+    humidity: numberAt(hourly.relative_humidity_2m, index),
     code: numberAt(hourly.weather_code, index),
     rainChance: numberAt(hourly.precipitation_probability, index),
     rain: numberAt(hourly.precipitation, index),
@@ -239,6 +242,7 @@ function parseMetNorway(payload) {
       time: toEpochHour(item.time),
       temp: toNumber(instant.air_temperature),
       feels: toNumber(instant.air_temperature),
+      humidity: toNumber(instant.relative_humidity),
       code: metSymbolToWeatherCode(nextHour.summary?.symbol_code),
       rain: toNumber(nextHour.details?.precipitation_amount),
       cloud: toNumber(instant.cloud_area_fraction)
@@ -298,6 +302,7 @@ function buildAggregatedHours(weatherSources, airRows) {
         time: key,
         temp: average(rows.map(row => row.temp)),
         feels: average(rows.map(row => row.feels)),
+        humidity: average(rows.map(row => row.humidity)),
         code,
         condition: decodeWeatherCode(code),
         icon: weatherIcon(code),
@@ -323,10 +328,10 @@ function render(message) {
   const peakUv = maxBy(state.hours, "uv");
   const peakAqi = maxBy(state.hours, "aqi");
   const hottest = maxBy(state.hours, "temp");
+  const mostHumid = maxBy(state.hours, "humidity");
   const wettest = maxBy(state.hours, "rainChance");
   const sourceCount = state.sources.filter(source => source.ok && !source.skipped).length;
 
-  els.location.textContent = `${state.label}  ${state.lat.toFixed(2)}, ${state.lon.toFixed(2)}`;
   els.status.textContent = message || `${sourceCount} live sources blended for the next 24 hours`;
   els.updated.textContent = `Updated ${formatTime(state.updatedAt || new Date())}`;
   els.currentTemp.textContent = `${Math.round(now.temp)}C`;
@@ -334,13 +339,15 @@ function render(message) {
   els.currentMeta.textContent = [
     `${Math.round(now.confidence)}% source agreement.`,
     `Feels ${Math.round(now.feels || now.temp)}C.`,
+    isNumber(now.humidity) ? `Humidity ${Math.round(now.humidity)}%.` : null,
     state.localForecast?.range ? `NEA ${state.localForecast.range}.` : null
   ].filter(Boolean).join(" ");
 
   els.riskGrid.innerHTML = [
     riskCard("UV", uvLabel(peakUv.uv), `Peak ${formatValue(peakUv.uv, 1)} near ${hourLabel(peakUv.time)}`, uvTone(peakUv.uv)),
-    riskCard("AQI", aqiLabel(peakAqi.aqi), `Peak ${formatValue(peakAqi.aqi, 0)} near ${hourLabel(peakAqi.time)}`, aqiTone(peakAqi.aqi)),
-    riskCard("Rain", rainLabel(wettest.rainChance), `${formatValue(wettest.rainChance, 0)}% chance near ${hourLabel(wettest.time)}`, rainTone(wettest.rainChance))
+    riskCard("Rain", rainLabel(wettest.rainChance), `${formatValue(wettest.rainChance, 0)}% chance near ${hourLabel(wettest.time)}`, rainTone(wettest.rainChance)),
+    riskCard("Humidity", humidityLabel(mostHumid.humidity), `Peak ${formatValue(mostHumid.humidity, 0)}% near ${hourLabel(mostHumid.time)}`, humidityTone(mostHumid.humidity)),
+    riskCard("AQI", aqiLabel(peakAqi.aqi), `Peak ${formatValue(peakAqi.aqi, 0)} near ${hourLabel(peakAqi.time)}`, aqiTone(peakAqi.aqi))
   ].join("");
 
   els.trendChart.innerHTML = renderTrendChart(state.hours);
@@ -387,6 +394,7 @@ function renderHour(hour) {
       <dl>
         <div><dt>UV</dt><dd>${formatValue(hour.uv, 1)}</dd></div>
         <div><dt>AQI</dt><dd>${formatValue(hour.aqi, 0)}</dd></div>
+        <div><dt>Hum</dt><dd>${formatValue(hour.humidity, 0)}%</dd></div>
         <div><dt>Rain</dt><dd>${formatValue(hour.rainChance, 0)}%</dd></div>
       </dl>
     </article>
@@ -430,6 +438,14 @@ function renderTrendChart(hours) {
       unit: "",
       digits: 0,
       summary: hour => `${aqiLabel(hour.aqi)} peak`
+    }),
+    renderMetricChart(hours, {
+      key: "humidity",
+      className: "humidity",
+      label: "Humidity %",
+      unit: "%",
+      digits: 0,
+      summary: hour => `${humidityLabel(hour.humidity)} peak`
     })
   ].join("");
 }
@@ -686,6 +702,13 @@ function rainLabel(value) {
   return "Low chance";
 }
 
+function humidityLabel(value) {
+  if (!isNumber(value)) return "No humidity data";
+  if (value >= 85) return "Very humid";
+  if (value >= 70) return "Humid";
+  return "Comfortable";
+}
+
 function uvTone(value) {
   if (!isNumber(value)) return "neutral";
   if (value >= 8) return "danger";
@@ -704,6 +727,12 @@ function rainTone(value) {
   if (!isNumber(value)) return "neutral";
   if (value >= 70) return "danger";
   if (value >= 40) return "warning";
+  return "good";
+}
+
+function humidityTone(value) {
+  if (!isNumber(value)) return "neutral";
+  if (value >= 85) return "warning";
   return "good";
 }
 

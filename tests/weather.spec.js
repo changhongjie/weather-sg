@@ -48,26 +48,34 @@ test("renders blended 24-hour weather, UV, and AQI trends", async ({ page }) => 
 
   await expect(page.locator(".location-kicker")).toHaveText("SINGAPORE");
   await expect(page.getByRole("heading", { name: "Weather Can" })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Primary sections" })).toContainText("Home");
-  await expect(page.getByRole("navigation", { name: "Primary sections" })).toContainText("Hourly");
-  await expect(page.getByRole("navigation", { name: "Primary sections" })).toContainText("Sources");
-  await expect(page.getByRole("navigation", { name: "Primary sections" })).toContainText("Refresh");
+  await expect(page.locator("#location")).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Primary sections" })).toHaveCount(0);
   await expect(page.locator("#status")).toContainText("6 live sources blended");
   await expect(page.locator("#current-temp")).toContainText("29C");
   await expect(page.locator("#current-condition")).toContainText("Partly cloudy");
 
-  await expect(page.locator(".risk-card")).toHaveCount(3);
+  await expect(page.locator(".risk-card")).toHaveCount(4);
+  await expect(page.locator(".risk-card").nth(0)).toContainText("UV");
+  await expect(page.locator(".risk-card").nth(1)).toContainText("Rain");
+  await expect(page.locator(".risk-card").nth(2)).toContainText("Humidity");
+  await expect(page.locator(".risk-card").nth(3)).toContainText("AQI");
   await expect(page.locator(".risk-card").filter({ hasText: "UV" })).toContainText("Very high");
   await expect(page.locator(".risk-card").filter({ hasText: "AQI" })).toContainText("Moderate");
+  await expect(page.locator(".risk-card").filter({ hasText: "Humidity" })).toContainText("Humid");
   await expect(page.locator(".risk-card").filter({ hasText: "Rain" })).toContainText("Possible");
+  await expect(page.locator("#current-meta")).toContainText("Humidity");
   await expect(page.locator("#current-meta")).toContainText("NEA 24-34C");
 
-  await expect(page.locator("#trend-chart svg")).toHaveCount(3);
+  await expect(page.locator("#trend-chart svg")).toHaveCount(4);
   await expect(page.locator(".metric-chart.temp")).toContainText("Temperature :-)");
   await expect(page.locator(".metric-chart.uv")).toContainText("UV :/");
   await expect(page.locator(".metric-chart.aqi")).toContainText("AQI :|");
+  await expect(page.locator(".metric-chart.humidity")).toContainText("Humidity %");
   await expect(page.locator(".hour-card")).toHaveCount(24);
   await expect(page.locator(".hour-card").first().locator(".hour-time")).toContainText(/AM|PM/i);
+  await expect(page.locator(".hour-card").first()).toContainText("Hum");
+  await expect(page.locator(".sources-disclosure")).not.toHaveAttribute("open", "");
+  await page.locator(".sources-disclosure summary").click();
   await expect(page.locator(".source-list li")).toHaveCount(6);
   await expect(page.locator(".source-list")).toContainText("Open-Meteo ECMWF");
   await expect(page.locator(".source-list")).toContainText("MET Norway");
@@ -88,9 +96,9 @@ test("has no page-level horizontal overflow and scrollable charts on mobile", as
   expect(pageMetrics.scrollWidth).toBeLessThanOrEqual(pageMetrics.clientWidth);
 
   const chartScrolls = page.locator(".chart-scroll");
-  await expect(chartScrolls).toHaveCount(3);
+  await expect(chartScrolls).toHaveCount(4);
 
-  for (let index = 0; index < 3; index += 1) {
+  for (let index = 0; index < 4; index += 1) {
     const metrics = await chartScrolls.nth(index).evaluate(element => {
       element.scrollLeft = element.scrollWidth;
       return {
@@ -143,6 +151,7 @@ test("uses saved forecast when live APIs are unavailable", async ({ page }) => {
       rainChance: 20,
       rain: 0,
       cloud: 60,
+      humidity: 82,
       uv: index === 12 ? 8 : 3,
       aqi: index === 15 ? 88 : 42,
       pm25: 9,
@@ -176,7 +185,8 @@ test("falls back to Singapore when navigator.geolocation is denied", async ({ pa
 
   await page.goto("/");
 
-  await expect(page.locator("#location")).toContainText("Singapore");
+  await expect(page.locator(".location-kicker")).toHaveText("SINGAPORE");
+  await expect(page.locator("#location")).toHaveCount(0);
   await expect(page.locator("#status")).toContainText("live sources blended");
 });
 
@@ -190,6 +200,7 @@ function openMeteoForecast(temps, codes, rainChance, uv) {
       precipitation_probability: rainChance ? repeat(rainChance) : undefined,
       precipitation: repeat([0, 0.2, 1.1]),
       cloud_cover: repeat([48, 65, 80]),
+      relative_humidity_2m: repeat([72, 78, 84]),
       uv_index: uv ? repeat(uv) : undefined
     }
   };
@@ -216,6 +227,7 @@ function metNorwayForecast() {
           instant: {
             details: {
               air_temperature: 29 + (index % 3),
+              relative_humidity: 76 + (index % 3),
               cloud_area_fraction: 58
             }
           },
